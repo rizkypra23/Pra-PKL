@@ -177,7 +177,7 @@
                 <div class="progress-row">
                     <span class="progress-label" title="{{ $item->nama_obat }}">{{ $item->nama_obat }}</span>
                     <div class="progress-track">
-                        <div class="progress-bar {{ $color }}" style="width: {{ $pct }}%;"></div>
+                        <div class="progress-bar {{ $color }}" data-width="{{ $pct }}"></div>
                     </div>
                     <span class="progress-value">
                         @if ($item->jumlah_stok === 0)
@@ -359,6 +359,10 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.progress-bar[data-width]').forEach(function (bar) {
+        bar.style.width = bar.dataset.width + '%';
+    });
+
     const chartData = JSON.parse(document.getElementById('dashboard-chart-data').textContent);
     const fontFamily = "'Inter', sans-serif";
     Chart.defaults.font.family = fontFamily;
