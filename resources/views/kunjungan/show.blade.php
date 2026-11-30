@@ -16,7 +16,7 @@
         <div class="form-grid" style="margin-bottom:16px;">
             <div><strong>Tanggal Kunjungan:</strong> {{ $kunjungan->tanggal_kunjungan->format('d/m/Y') }}</div>
             <div><strong>Nama Siswa:</strong> {{ $kunjungan->siswa->nama }} ({{ $kunjungan->siswa->kelas }})</div>
-            <div><strong>Obat Diberikan:</strong> {{ $kunjungan->obat->nama_obat }}</div>
+            <div><strong>Obat Diberikan:</strong> {{ $kunjungan->obat->nama_obat ?? '-' }}</div>
             <div><strong>Jumlah Obat:</strong> {{ $kunjungan->jumlah_obat }} {{ $kunjungan->obat->satuan }}</div>
         </div>
         <div>

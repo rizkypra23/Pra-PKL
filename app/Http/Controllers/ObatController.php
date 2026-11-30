@@ -130,10 +130,6 @@ class ObatController extends Controller
 
     public function destroy(Obat $obat): RedirectResponse
     {
-        if ($obat->foto) {
-            Storage::disk('public')->delete($obat->foto);
-        }
-
         $obat->delete();
 
         return redirect()->route('obat.index')

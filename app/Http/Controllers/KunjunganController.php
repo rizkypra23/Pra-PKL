@@ -56,7 +56,7 @@ class KunjunganController extends Controller
     {
         $kunjungan = $this->filteredQuery($request)->paginate(10)->withQueryString();
         $siswaList = Siswa::orderBy('nama')->get();
-        $obatList = Obat::orderBy('nama_obat')->get();
+        $obatList = Obat::withTrashed()->orderBy('nama_obat')->get();
 
         return view('kunjungan.index', compact('kunjungan', 'siswaList', 'obatList'));
     }
@@ -134,6 +134,10 @@ class KunjunganController extends Controller
         $siswaList = Siswa::orderBy('nama')->get();
         $obatList = Obat::orderBy('nama_obat')->get();
 
+        if ($kunjungan->obat && $kunjungan->obat->trashed()) {
+            $obatList->push($kunjungan->obat);
+        }
+
         return view('kunjungan.edit', compact('kunjungan', 'siswaList', 'obatList'));
     }
 
@@ -155,10 +159,10 @@ class KunjunganController extends Controller
         ]);
 
         DB::transaction(function () use ($validated, $kunjungan) {
-            $oldObat = Obat::lockForUpdate()->findOrFail($kunjungan->obat_id);
+            $oldObat = Obat::withTrashed()->lockForUpdate()->findOrFail($kunjungan->obat_id);
             $oldObat->increment('jumlah_stok', $kunjungan->jumlah_obat);
 
-            $newObat = Obat::lockForUpdate()->findOrFail($validated['obat_id']);
+            $newObat = Obat::withTrashed()->lockForUpdate()->findOrFail($validated['obat_id']);
             if ($newObat->jumlah_stok < $validated['jumlah_obat']) {
                 throw ValidationException::withMessages([
                     'jumlah_obat' => "Stok {$newObat->nama_obat} tidak mencukupi (tersedia: {$newObat->jumlah_stok} {$newObat->satuan}).",
@@ -176,7 +180,7 @@ class KunjunganController extends Controller
     public function destroy(Kunjungan $kunjungan): RedirectResponse
     {
         DB::transaction(function () use ($kunjungan) {
-            $obat = Obat::lockForUpdate()->find($kunjungan->obat_id);
+            $obat = Obat::withTrashed()->lockForUpdate()->find($kunjungan->obat_id);
             if ($obat) {
                 $obat->increment('jumlah_stok', $kunjungan->jumlah_obat);
             }

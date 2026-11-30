@@ -130,4 +130,51 @@ class KunjunganTest extends TestCase
         $this->assertSame(10, $obat->fresh()->jumlah_stok);
         $this->assertSame(0, Kunjungan::count());
     }
+
+    public function test_deleted_obat_remains_visible_in_kunjungan_history(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+        $siswa = Siswa::create([
+            'nama' => 'Ahmad Fauzan',
+            'kelas' => 'XI PPLG 1',
+            'jurusan' => 'PPLG',
+            'jenis_kelamin' => 'Laki-laki',
+            'no_hp' => '081234567801',
+        ]);
+        $obat = Obat::create([
+            'nama_obat' => 'Paracetamol',
+            'kategori' => 'Obat Demam',
+            'jumlah_stok' => 20,
+            'satuan' => 'tablet',
+            'tanggal_kadaluarsa' => '2027-12-31',
+        ]);
+        $kunjungan = Kunjungan::create([
+            'siswa_id' => $siswa->id,
+            'obat_id' => $obat->id,
+            'tanggal_kunjungan' => '2026-11-30',
+            'keluhan' => 'Demam tinggi',
+            'jumlah_obat' => 2,
+        ]);
+
+        $this->actingAs($admin)
+            ->delete(route('obat.destroy', $obat))
+            ->assertRedirect(route('obat.index'));
+
+        $this->assertSoftDeleted('obat', ['id' => $obat->id]);
+
+        $this->actingAs($admin)
+            ->get(route('obat.index'))
+            ->assertOk()
+            ->assertDontSee('Paracetamol');
+
+        $this->actingAs($admin)
+            ->get(route('kunjungan.index'))
+            ->assertOk()
+            ->assertSee('Paracetamol');
+
+        $this->actingAs($admin)
+            ->get(route('kunjungan.show', $kunjungan))
+            ->assertOk()
+            ->assertSee('Paracetamol');
+    }
 }

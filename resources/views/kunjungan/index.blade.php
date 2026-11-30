@@ -59,7 +59,7 @@
                                 <span style="font-size:12px; color:var(--muted);">{{ $item->siswa->kelas }}</span>
                             </td>
                             <td>{{ \Illuminate\Support\Str::limit($item->keluhan, 50) }}</td>
-                            <td>{{ $item->obat->nama_obat }}</td>
+                            <td>{{ $item->obat->nama_obat ?? '-' }}</td>
                             <td><span class="badge badge-info">{{ $item->jumlah_obat }} {{ $item->obat->satuan }}</span></td>
                             <td>
                                 <div class="actions">

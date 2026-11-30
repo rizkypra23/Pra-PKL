@@ -38,6 +38,6 @@ class Kunjungan extends Model
      */
     public function obat(): BelongsTo
     {
-        return $this->belongsTo(Obat::class, 'obat_id');
+        return $this->belongsTo(Obat::class, 'obat_id')->withTrashed();
     }
 }

@@ -49,7 +49,7 @@ class SiswaController extends Controller
             'kelas' => ['required', 'string', 'max:50'],
             'jurusan' => ['required', 'string', 'max:50'],
             'jenis_kelamin' => ['required', 'in:Laki-laki,Perempuan'],
-            'no_hp' => ['required', 'string', 'max:20', 'regex:/^[0-9+\-\s]+$/'],
+            'no_hp' => ['required', 'string', 'max:20', 'regex:/^[0-9]+$/'],
         ], [
             'nama.required' => 'Nama lengkap siswa wajib diisi.',
             'kelas.required' => 'Kelas wajib diisi.',
@@ -57,7 +57,7 @@ class SiswaController extends Controller
             'jenis_kelamin.required' => 'Jenis kelamin wajib dipilih.',
             'jenis_kelamin.in' => 'Jenis kelamin harus Laki-laki atau Perempuan.',
             'no_hp.required' => 'Nomor HP siswa / orang tua wajib diisi.',
-            'no_hp.regex' => 'Format nomor HP tidak valid.',
+            'no_hp.regex' => 'Nomor HP hanya boleh berisi angka.',
         ]);
 
         Siswa::create($validated);
@@ -87,14 +87,14 @@ class SiswaController extends Controller
             'kelas' => ['required', 'string', 'max:50'],
             'jurusan' => ['required', 'string', 'max:50'],
             'jenis_kelamin' => ['required', 'in:Laki-laki,Perempuan'],
-            'no_hp' => ['required', 'string', 'max:20', 'regex:/^[0-9+\-\s]+$/'],
+            'no_hp' => ['required', 'string', 'max:20', 'regex:/^[0-9]+$/'],
         ], [
             'nama.required' => 'Nama lengkap siswa wajib diisi.',
             'kelas.required' => 'Kelas wajib diisi.',
             'jurusan.required' => 'Jurusan wajib diisi.',
             'jenis_kelamin.required' => 'Jenis kelamin wajib dipilih.',
             'no_hp.required' => 'Nomor HP siswa / orang tua wajib diisi.',
-            'no_hp.regex' => 'Format nomor HP tidak valid.',
+            'no_hp.regex' => 'Nomor HP hanya boleh berisi angka.',
         ]);
 
         $siswa->update($validated);
