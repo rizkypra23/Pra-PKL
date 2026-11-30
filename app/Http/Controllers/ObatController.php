@@ -140,4 +140,3 @@ class ObatController extends Controller
             ->with('success', 'Data obat berhasil dihapus.');
     }
 }
-

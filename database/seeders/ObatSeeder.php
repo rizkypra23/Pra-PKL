@@ -41,4 +41,3 @@ class ObatSeeder extends Seeder
         }
     }
 }
-

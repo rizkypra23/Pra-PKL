@@ -28,7 +28,7 @@ class AppServiceProvider extends ServiceProvider
                 : null;
 
             $view->with([
-                'appMediaUrl' => $mediaPath ? asset('storage/' . $mediaPath) : null,
+                'appMediaUrl' => $mediaPath ? asset('storage/'.$mediaPath) : null,
                 'appMediaType' => $mediaPath
                     && in_array(pathinfo($mediaPath, PATHINFO_EXTENSION), ['mp4', 'webm'], true)
                         ? 'video'

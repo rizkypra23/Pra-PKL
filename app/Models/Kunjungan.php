@@ -41,4 +41,3 @@ class Kunjungan extends Model
         return $this->belongsTo(Obat::class, 'obat_id');
     }
 }
-

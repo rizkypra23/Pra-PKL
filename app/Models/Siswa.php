@@ -25,4 +25,3 @@ class Siswa extends Model
         return $this->hasMany(Kunjungan::class, 'siswa_id');
     }
 }
-

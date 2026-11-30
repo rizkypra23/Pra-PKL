@@ -34,4 +34,3 @@ class Obat extends Model
         return $this->hasMany(Kunjungan::class, 'obat_id');
     }
 }
-

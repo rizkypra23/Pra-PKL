@@ -19,7 +19,7 @@ class SettingsController extends Controller
             ->value('value');
 
         return view('settings.edit', [
-            'mediaUrl' => $mediaPath ? asset('storage/' . $mediaPath) : null,
+            'mediaUrl' => $mediaPath ? asset('storage/'.$mediaPath) : null,
             'mediaType' => $mediaPath && in_array(pathinfo($mediaPath, PATHINFO_EXTENSION), ['mp4', 'webm'], true)
                 ? 'video'
                 : 'image',

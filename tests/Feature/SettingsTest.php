@@ -35,7 +35,7 @@ class SettingsTest extends TestCase
         $this->assertNotNull($mediaPath);
         Storage::disk('public')->assertExists($mediaPath);
 
-        $mediaUrl = asset('storage/' . $mediaPath);
+        $mediaUrl = asset('storage/'.$mediaPath);
 
         $this->actingAs($admin)
             ->get(route('settings.edit'))

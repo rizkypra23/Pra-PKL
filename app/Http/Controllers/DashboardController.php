@@ -21,13 +21,13 @@ class DashboardController extends Controller
         }
 
         // ── Core Stats ──
-        $totalSiswa        = Siswa::count();
-        $totalSiswaLK      = Siswa::where('jenis_kelamin', 'Laki-laki')->count();
-        $totalSiswaPR      = Siswa::where('jenis_kelamin', 'Perempuan')->count();
-        $totalJenisObat    = Obat::count();
-        $totalStokObat     = (int) Obat::sum('jumlah_stok');
-        $totalKunjungan    = Kunjungan::count();
-        $kunjunganHariIni  = Kunjungan::whereDate('tanggal_kunjungan', today())->count();
+        $totalSiswa = Siswa::count();
+        $totalSiswaLK = Siswa::where('jenis_kelamin', 'Laki-laki')->count();
+        $totalSiswaPR = Siswa::where('jenis_kelamin', 'Perempuan')->count();
+        $totalJenisObat = Obat::count();
+        $totalStokObat = (int) Obat::sum('jumlah_stok');
+        $totalKunjungan = Kunjungan::count();
+        $kunjunganHariIni = Kunjungan::whereDate('tanggal_kunjungan', today())->count();
         $kunjunganMingguIni = Kunjungan::whereBetween('tanggal_kunjungan', [
             now()->startOfWeek(), now()->endOfWeek(),
         ])->count();
@@ -47,6 +47,7 @@ class DashboardController extends Controller
         // ── Chart: Kunjungan per hari (7 hari terakhir) ──
         $kunjunganHarian = collect(range(6, 0))->map(function ($daysAgo) {
             $date = now()->subDays($daysAgo);
+
             return [
                 'label' => $date->translatedFormat('D d/m'),
                 'count' => Kunjungan::whereDate('tanggal_kunjungan', $date->toDateString())->count(),
@@ -56,6 +57,7 @@ class DashboardController extends Controller
         // ── Chart: Kunjungan per bulan (6 bulan terakhir) ──
         $kunjunganBulanan = collect(range(5, 0))->map(function ($monthsAgo) {
             $date = now()->subMonths($monthsAgo);
+
             return [
                 'label' => $date->translatedFormat('M Y'),
                 'count' => Kunjungan::whereMonth('tanggal_kunjungan', $date->month)
@@ -91,7 +93,7 @@ class DashboardController extends Controller
 
         // ── Stok obat overview (for progress bars) ──
         $obatStok = Obat::orderByDesc('jumlah_stok')->get();
-        $stokMax  = $obatStok->max('jumlah_stok') ?: 1;
+        $stokMax = $obatStok->max('jumlah_stok') ?: 1;
 
         return view('dashboard', compact(
             'totalSiswa', 'totalSiswaLK', 'totalSiswaPR',

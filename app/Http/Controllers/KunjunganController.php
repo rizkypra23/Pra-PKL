@@ -190,7 +190,7 @@ class KunjunganController extends Controller
     public function exportExcel(Request $request): StreamedResponse
     {
         $rows = $this->filteredQuery($request)->get();
-        $filename = 'laporan-kunjungan-uks-' . now()->format('Y-m-d') . '.csv';
+        $filename = 'laporan-kunjungan-uks-'.now()->format('Y-m-d').'.csv';
 
         return response()->streamDownload(function () use ($rows) {
             $handle = fopen('php://output', 'w');
@@ -225,4 +225,3 @@ class KunjunganController extends Controller
         return view('kunjungan.pdf', compact('kunjungan'));
     }
 }
-
