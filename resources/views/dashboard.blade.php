@@ -343,9 +343,23 @@
 
 @push('scripts')
 @if (auth()->user()->isAdmin())
+@php
+    $chartPayload = [
+        'harianLabels' => $kunjunganHarian->pluck('label'),
+        'harianCounts' => $kunjunganHarian->pluck('count'),
+        'bulananLabels' => $kunjunganBulanan->pluck('label'),
+        'bulananCounts' => $kunjunganBulanan->pluck('count'),
+        'obatLabels' => $obatTerlaris->pluck('nama_obat'),
+        'obatCounts' => $obatTerlaris->pluck('kunjungan_count'),
+        'jurusanLabels' => $siswaPerJurusan->pluck('jurusan'),
+        'jurusanCounts' => $siswaPerJurusan->pluck('total'),
+    ];
+@endphp
+<script type="application/json" id="dashboard-chart-data">@json($chartPayload)</script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
+    const chartData = JSON.parse(document.getElementById('dashboard-chart-data').textContent);
     const fontFamily = "'Inter', sans-serif";
     Chart.defaults.font.family = fontFamily;
     Chart.defaults.font.size = 12;
@@ -360,10 +374,10 @@ document.addEventListener('DOMContentLoaded', function () {
     new Chart(document.getElementById('chartKunjunganHarian'), {
         type: 'line',
         data: {
-            labels: {!! json_encode($kunjunganHarian->pluck('label')) !!},
+            labels: chartData.harianLabels,
             datasets: [{
                 label: 'Kunjungan',
-                data: {!! json_encode($kunjunganHarian->pluck('count')) !!},
+                data: chartData.harianCounts,
                 borderColor: '#dc2626',
                 backgroundColor: 'rgba(220,38,38,.08)',
                 borderWidth: 3,
@@ -389,10 +403,10 @@ document.addEventListener('DOMContentLoaded', function () {
     new Chart(document.getElementById('chartKunjunganBulanan'), {
         type: 'bar',
         data: {
-            labels: {!! json_encode($kunjunganBulanan->pluck('label')) !!},
+            labels: chartData.bulananLabels,
             datasets: [{
                 label: 'Kunjungan',
-                data: {!! json_encode($kunjunganBulanan->pluck('count')) !!},
+                data: chartData.bulananCounts,
                 backgroundColor: ['rgba(220,38,38,.75)','rgba(37,99,235,.75)','rgba(22,163,74,.75)','rgba(217,119,6,.75)','rgba(124,58,237,.75)','rgba(14,165,233,.75)'],
                 borderRadius: 8,
                 borderSkipped: false,
@@ -414,9 +428,9 @@ document.addEventListener('DOMContentLoaded', function () {
     new Chart(document.getElementById('chartObatTerlaris'), {
         type: 'doughnut',
         data: {
-            labels: {!! json_encode($obatTerlaris->pluck('nama_obat')) !!},
+            labels: chartData.obatLabels,
             datasets: [{
-                data: {!! json_encode($obatTerlaris->pluck('kunjungan_count')) !!},
+                data: chartData.obatCounts,
                 backgroundColor: palette,
                 borderWidth: 2,
                 borderColor: getThemeColor('--surface'),
@@ -437,9 +451,9 @@ document.addEventListener('DOMContentLoaded', function () {
     new Chart(document.getElementById('chartSiswaJurusan'), {
         type: 'doughnut',
         data: {
-            labels: {!! json_encode($siswaPerJurusan->pluck('jurusan')) !!},
+            labels: chartData.jurusanLabels,
             datasets: [{
-                data: {!! json_encode($siswaPerJurusan->pluck('total')) !!},
+                data: chartData.jurusanCounts,
                 backgroundColor: palette.slice(1),
                 borderWidth: 2,
                 borderColor: getThemeColor('--surface'),
